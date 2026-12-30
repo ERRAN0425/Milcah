@@ -1,5 +1,9 @@
 <div class="social-circle">
+    {{ if eq .icon "mail" }}
+    <a href="{{ .link }}" aria-label="{{ .label }}">{{ partial "ic/mail.svg" }}</a>
+    {{ else }}
     <button type="button" data-placeholder-modal aria-label="{{ .label }}">
         {{ partial (add "ic/" .icon ".svg") }}
     </button>
+    {{ end }}
 </div>

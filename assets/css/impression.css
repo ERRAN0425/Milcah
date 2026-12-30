@@ -1,0 +1,72 @@
+.impression {
+  --red:#275b69;
+  --border:1px solid #c9d4d4;
+  color:#293639;
+}
+.impression .circus-label i {
+  background:#d26a47;
+  box-shadow:15px 0 #92b6b7,30px 0 var(--red);
+  border-radius:50%;
+  transform:none;
+  margin:0 44px 0 0;
+}
+.impression .circus-viewer img {aspect-ratio:5/4;object-position:center 90%}
+.impression .circus-index {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:25rem;
+  gap:clamp(.6rem,1.3vw,1.2rem);
+  margin-top:1.6rem;
+}
+.impression .circus-index img {aspect-ratio:5/4; object-fit:cover}
+@media (min-width:44.01rem) {
+  .impression .circus-boards img {height:clamp(235px,30vw,365px)}
+  .impression .circus-boards figure:only-child img {height:auto}
+}
+.impression .circus-return,.impression .circus-sketches summary {border-color:#a8c1c6}
+.impression .circus-inspiration {padding-top:2rem}
+.impression .circus-inspiration h2 {margin:0 0 1.5rem}
+.impression figcaption,.impression .circus-bottom {color:#43575d}
+.impression .circus-specs {color:#647174}
+.painting-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.painting-pair img {aspect-ratio:1.28;object-fit:cover}
+.painting-pair figcaption {display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+.painting-pair figcaption::after {
+  content:"";
+  width:.8rem;
+  height:.8rem;
+  border-radius:50%;
+  background:#d9654c;
+  box-shadow:-1.1rem 0 #cbac8f,-2.2rem 0 #98a6a0,-3.3rem 0 #667e89,-4.4rem 0 #3d4e57;
+  margin-left:4.4rem;
+}
+.painting-pair figure:last-child figcaption::after {
+  background:#eee6c9;
+  box-shadow:-1.1rem 0 #bdbc8e,-2.2rem 0 #788353,-3.3rem 0 #85b4bf,-4.4rem 0 #46889b;
+}
+.jewelry-study {display:grid;align-items:center;grid-template-columns:1fr 1.45fr;gap:7%;padding-bottom:3rem}
+@media(max-width:44rem) {
+  .impression .circus-index {margin-inline:auto}
+  .painting-pair,.jewelry-study {grid-template-columns:1fr;gap:1.6rem}
+}
+
+/* The two disclosures share one row and open beneath their controls. */
+.with-process {display:grid;grid-template-columns:auto auto 1fr}
+.with-process .circus-sketches {display:contents}
+.with-process .circus-sketches::details-content {grid-column:1/-1;grid-row:2}
+.with-process .circus-boards,.process-steps {grid-column:1/-1;grid-row:2;margin-top:0}
+.with-process summary,.with-process .circus-return {grid-row:1}
+.with-process .making summary {grid-column:2}
+.with-process .circus-return {grid-column:3}
+.process-steps {border-top:var(--border);padding-top:2rem;display:grid;align-items:center;gap:2rem 4%;grid-template-columns:36% 1fr}
+.process-step {grid-column:1}
+.process-steps figure {grid-column:2}
+#blossom .process-steps figure {grid-row:1/4}
+.process-step h3 {font:700 1.22rem/1.55 var(--song);margin:0;text-align:left}
+.process-step h3 span {display:inline-block;margin-right:.75rem;color:var(--red);font:600 .82rem sans-serif;letter-spacing:.08em}
+.impression .process-step p {margin-top:.6rem;font-size:.95rem;line-height:1.85}
+@media (max-width:44rem) {
+  .process-steps {display:flex;flex-direction:column;gap:1.5rem;align-items:stretch;padding-top:1.5rem}
+  .with-process {grid-template-columns:max-content 1fr;gap:.75rem .45rem}
+  .with-process .circus-return {grid-row:3;grid-column:1/-1}
+  .with-process .circus-sketches summary {padding-inline:.6rem;font-size:.8rem}
+}

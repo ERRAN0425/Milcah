@@ -1,0 +1,50 @@
+{{ define "main" }}
+  {{ range slice "css/design-categories.css" "css/type-cabinet.css" }}
+    {{ $css := resources.Get . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ end }}
+  <main class="column design-detail cabinet">
+    <a class="design-back" href="{{ .Parent.RelPermalink }}">← &nbsp;{{ .Parent.Title }}</a>
+    <article class="article--project">
+      <div class="cabinet-intro">
+        <div class="cabinet-title">
+          <h1>{{ .Title }}</h1>
+          <p>{{ .Params.summary }}</p>
+        </div>
+        <div class="cabinet-final">{{ template "cabinet-photo" .Params.mainart }}</div>
+        <div class="cabinet-structure">
+          {{ range .Params.structure }}{{ template "cabinet-photo" . }}{{ end }}
+        </div>
+      </div>
+      <section class="cabinet-refs">
+        <div>
+          <h2>{{ .Params.inspiration }}</h2>
+          <p>{{ .Params.idea }}</p>
+        </div>
+        {{ range .Params.references }}{{ template "cabinet-photo" . }}{{ end }}
+      </section>
+      <section>
+        <h2>{{ .Params.process }}</h2>
+        <div class="cabinet-stages">
+          {{ range .Params.stages }}{{ template "cabinet-photo" . }}{{ end }}
+        </div>
+      </section>
+    </article>
+    <details>
+      <summary>{{ .Params.more }}</summary>
+      <div class="cabinet-extras article--project">
+        {{ range .Params.extras }}{{ template "cabinet-photo" . }}{{ end }}
+      </div>
+    </details>
+  </main>
+{{ end }}
+
+{{ define "cabinet-photo" }}
+  {{ $img := resources.Get (printf "images/design/type-cabinet/%s.webp" .file) }}
+  <figure>
+    <a class="figure__link" href="{{ $img.RelPermalink }}" data-pswp-width="{{ $img.Width }}" data-pswp-height="{{ $img.Height }}" aria-haspopup="dialog">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .caption }}" {{ if ne .file "final" }}loading="lazy"{{ end }}>
+    </a>
+    {{ if ne .file "final" }}<figcaption>{{ .caption }}</figcaption>{{ end }}
+  </figure>
+{{ end }}

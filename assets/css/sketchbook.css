@@ -1,0 +1,90 @@
+body { --color-bg: #fff; }
+.sketchbook h1 { margin-bottom: .5rem; }
+.sketchbook-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem clamp(.65rem, 2vw, 1.25rem);
+  margin-top: 1.15rem;
+  margin-bottom: clamp(24px, 4vw, 54px);
+}
+.sketchbook-index a, .sketchbook-heading a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55em;
+  padding: .7rem 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+.sketchbook-index a {
+  padding: .65rem clamp(.8rem, 2vw, 1.2rem);
+  border-radius: var(--corner-radius);
+  background-color: #f3eef7;
+  color: #51485a;
+  transition: background-color var(--transition), color var(--transition);
+}
+.sketchbook-index a:hover, .sketchbook-index a:focus-visible {
+  background-color: #e9dff1;
+  color: var(--color-text-link);
+}
+.sketchbook-index span {
+  color: var(--color-text-link);
+  font: 500 .78rem 'JetBrains Mono', monospace;
+}
+.sketchbook-heading a:hover, .sketchbook-top:hover {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+.sketchbook section { scroll-margin-top: 1.5rem; }
+.sketchbook section + section { margin-top: clamp(56px, 8vw, 108px); }
+.sketchbook-heading {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: clamp(18px, 3vw, 36px);
+}
+.sketchbook-heading h2 {
+  margin: 0;
+  font-size: clamp(1.32rem, 3vw, var(--font-size-h2));
+  font-weight: 600;
+}
+.sketchbook-heading::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-decoration);
+}
+.sketchbook-heading a {
+  order: 1;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+.sketchbook-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  position: relative;
+  align-items: center;
+}
+.sketchbook-gallery a { display: block; cursor: zoom-in; }
+.sketchbook-gallery img { width: 100%; height: auto; display: block; }
+.sketchbook-gallery.arranged { display: block; }
+.sketchbook-gallery.arranged a { position: absolute; }
+/* Keep the full sheets in the viewer. Trim empty space in the thumbnails. */
+.sketchbook-gallery.arranged [data-ratio] img { height: 100%; object-fit: cover; }
+.sketchbook-gallery .align-left { object-position: left; }
+.sketchbook-gallery a:focus-visible { outline: 2px solid var(--color-text-link); outline-offset: 4px; }
+.sketchbook-top {
+  display: block;
+  width: fit-content;
+  margin: 2rem 0 0 auto;
+  padding: .5rem 0;
+  color: var(--color-text-link);
+  font-size: var(--font-size-caption);
+}
+@media (max-width: 700px) {
+  .sketchbook-gallery { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+@media (max-width: 400px) {
+  .sketchbook-index a { gap: .35em; padding-inline: .6rem; font-size: .85rem; }
+}

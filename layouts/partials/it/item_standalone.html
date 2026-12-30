@@ -1,4 +1,4 @@
-<article class="item item--standalone{{ if page.IsHome }} item--standalone--home{{ end }}">
+<article class="item item--standalone{{ if page.IsHome }} item--standalone--home{{ end }}" data-sort-item data-sort-date="{{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ end }}" data-sort-weight="{{ .Weight }}">
     {{ $thumb := "" }}
     {{ $style := "" }}
 

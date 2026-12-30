@@ -1,0 +1,44 @@
+{{ define "main" }}
+  {{ $css := resources.Get "css/characters.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ partial "hero" . }}
+  <main class="column character-list">
+    <section>
+      {{ if not .Params.hero }}<h1>{{ .Title }}</h1>{{ end }}
+      {{ .Content }}
+      {{ $projects := index (partial "fn/GetItemsRecursive" .) 0 }}
+      {{ $characters := where $projects "Layout" "character" }}
+      {{ with $characters }}
+        {{ $dated := false }}
+        {{ range . }}
+          {{ if not .Date.IsZero }}{{ $dated = true }}{{ end }}
+        {{ end }}
+        <div class="sortable" data-sortable>
+          {{ if gt (len .) 1 }}
+            {{ partial "list/sort_bar" (dict "default" (cond $dated "desc" "asc")) }}
+          {{ end }}
+          <div class="character-grid" data-sort-list>
+            {{ range . }}
+              {{ $board := .Resources.Get "character.webp" }}
+              {{/* Each 3200 × 1800 board has an isolated full-body pose on the left. */}}
+              {{ $portrait := $board.Crop "954x1120 Left webp q92" }}
+              <a class="character-card {{ .File.ContentBaseName }}" href="{{ .RelPermalink }}" data-sort-item data-sort-date="{{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ end }}" data-sort-weight="{{ .Weight }}">
+                <div class="character-portrait">
+                  <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="">
+                </div>
+                <div class="character-name">
+                  <h2>{{ .LinkTitle }}</h2>
+                  <span aria-hidden="true">↗</span>
+                  <p>{{ .Params.role }}</p>
+                </div>
+              </a>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+      {{ with where $projects "Layout" "ne" "character" }}
+        {{ partial "list/sortable_stack_project" . }}
+      {{ end }}
+    </section>
+  </main>
+{{ end }}

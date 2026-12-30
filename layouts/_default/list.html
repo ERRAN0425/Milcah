@@ -14,9 +14,17 @@
             {{ $pages := index $pagesAndImages 0 }}
             {{ $images := index $pagesAndImages 1 }}
 
+            {{ if not (or $pages $images) }}
+                {{ with .Params.emptyMessage }}<p class="caption" style="text-align: center">{{ . }}</p>{{ end }}
+            {{ end }}
+
             <!-- pages -->
             {{ with $pages }}
-                {{ partial "list/stack_project" . }}
+                {{ if page.IsHome }}
+                    {{ partial "list/stack_project" . }}
+                {{ else }}
+                    {{ partial "list/sortable_stack_project" . }}
+                {{ end }}
             {{ end }}
 
             {{ if and $pages $images }}
@@ -25,7 +33,11 @@
 
             <!-- images -->
             {{ with $images }}
-                {{ partial "list/stack_standalone" . }}
+                {{ if page.IsHome }}
+                    {{ partial "list/stack_standalone" . }}
+                {{ else }}
+                    {{ partial "list/sortable_stack_standalone" . }}
+                {{ end }}
             {{ end }}
 
             <!-- homepage featured -->

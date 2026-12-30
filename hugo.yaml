@@ -49,15 +49,18 @@ languages:
         - name: 角色设计
           pageRef: /illustrations
           weight: 1
+        - name: 珠宝设计
+          pageRef: /jewelry
+          weight: 2
         - name: 其他设计
           pageRef: /concepts
-          weight: 2
-        - name: 速写本
-          pageRef: /sketches
           weight: 3
+        - name: 草稿本
+          pageRef: /sketches
+          weight: 4
         - name: 关于我
           pageRef: /about
-          weight: 4
+          weight: 5
   ko:
     languageCode: ko-KR
     languageName: 한국어

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3200" height="1800" viewBox="0 0 3200 1800">
+  <title>신안산 마스코트 디자인 과정</title>
+  <defs>
+    <image id="sheet" width="3200" height="1800" xlink:href="data:image/webp;base64,{{ .Content | base64Encode }}"/>
+  </defs>
+  <rect width="3200" height="1800" fill="white"/>
+  <!-- Page heading, team credit, section headings and reference photo -->
+  <svg width="2300" height="200" viewBox="0 0 2300 200"><use xlink:href="#sheet"/></svg>
+  <svg x="2810" y="102" width="300" height="60" viewBox="2810 60 300 60"><use xlink:href="#sheet"/></svg>
+  <svg y="200" width="3200" height="155" viewBox="0 200 3200 155"><use xlink:href="#sheet"/></svg>
+  <svg y="355" width="935" height="625" viewBox="0 355 935 625"><use xlink:href="#sheet"/></svg>
+  <svg y="1000" width="935" height="120" viewBox="0 1050 935 120"><use xlink:href="#sheet"/></svg>
+  <svg x="110" y="1177" width="762" height="394" viewBox="180 1302 600 310"><use xlink:href="#sheet"/></svg>
+  <svg x="411" y="1600" width="160" height="60" viewBox="264 1620 160 60"><use xlink:href="#sheet"/></svg>
+
+  <!-- Three Korean design notes, with consistent spacing -->
+  <g transform="translate(980 390) scale(1.12)">
+    <svg width="185" height="60" viewBox="980 370 185 60"><use xlink:href="#sheet"/></svg>
+    <svg y="71" width="735" height="110" viewBox="980 430 735 110"><use xlink:href="#sheet"/></svg>
+    <svg y="248" width="110" height="60" viewBox="980 636 110 60"><use xlink:href="#sheet"/></svg>
+    <svg y="319" width="735" height="110" viewBox="980 696 735 110"><use xlink:href="#sheet"/></svg>
+    <svg y="496" width="255" height="60" viewBox="980 902 255 60"><use xlink:href="#sheet"/></svg>
+    <svg y="567" width="735" height="110" viewBox="980 962 735 110"><use xlink:href="#sheet"/></svg>
+  </g>
+
+  <!-- Neck comparison and color study -->
+  <svg x="1900" y="372" width="1300" height="760" viewBox="1900 355 1300 760"><use xlink:href="#sheet"/></svg>
+  <svg x="950" y="1180" width="2240" height="40" viewBox="950 1180 2240 40"><use xlink:href="#sheet"/></svg>
+  <svg x="950" y="1230" width="810" height="90" viewBox="950 1230 810 90"><use xlink:href="#sheet"/></svg>
+  <svg x="2610" y="1230" width="260" height="90" viewBox="2300 1230 260 90"><use xlink:href="#sheet"/></svg>
+  <svg x="2880" y="1230" width="230" height="90" viewBox="2880 1230 230 90"><use xlink:href="#sheet"/></svg>
+  <svg x="950" y="1340" width="220" height="360" viewBox="950 1340 220 360"><use xlink:href="#sheet"/></svg>
+  <svg x="1180" y="1385" width="265" height="65" viewBox="1180 1360 265 65"><use xlink:href="#sheet"/></svg>
+  <svg x="1180" y="1568" width="265" height="65" viewBox="1180 1543 265 65"><use xlink:href="#sheet"/></svg>
+  <svg x="1500" y="1340" width="1620" height="360" viewBox="1500 1340 1620 360"><use xlink:href="#sheet"/></svg>
+  <svg y="1700" width="3200" height="32" viewBox="0 1700 3200 32"><use xlink:href="#sheet"/></svg>
+  <svg y="1732" width="2600" height="68" viewBox="0 1732 2600 68"><use xlink:href="#sheet"/></svg>
+</svg>

@@ -1,0 +1,91 @@
+.fasten {
+  --red:#346158;
+  --border:1px solid #d0d6d1;
+  color:#282e2c;
+}
+.fasten .circus-label i {
+  width:17px;height:9px;border-radius:9px;transform:rotate(-40deg);
+  background:linear-gradient(90deg,var(--red) 48%,transparent 48% 52%,#b39055 52%);
+  box-shadow:none;margin:0 .75rem 0 0;
+}
+.fasten h1 {font-size:clamp(1.65rem,3.55vw,2.85rem);letter-spacing:.015em}
+.fasten .circus-viewer img {aspect-ratio:1;object-position:center}
+.fasten .circus-viewer img[src$="/chain.webp"] {object-position:25% center}
+.fasten .circus-index {grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.75rem;max-width:24rem}
+.fasten .circus-index img {aspect-ratio:8/7;object-fit:cover}
+.fasten figcaption,.fasten .circus-bottom,.fasten .circus-index {color:#4a5651}
+.fasten .circus-specs {color:#68726d}
+.fasten .circus-return,.fasten .circus-sketches summary {border-color:#acbdb5}
+.fasten .circus-actions {display:grid;grid-template-columns:auto auto 1fr;gap:1.25rem .7rem}
+.fasten .circus-sketches {display:contents}
+.fasten .circus-sketches::details-content {grid-column:1/-1;grid-row:2}
+.fasten .circus-actions summary,.fasten .circus-return {grid-row:1}
+.fasten .making summary {grid-column:2}
+.fasten .circus-return {grid-column:3}
+.fasten .circus-boards,.fasten .process-steps {grid-column:1/-1;grid-row:2;margin:0}
+.fasten .circus-boards img {height:auto;max-height:25rem;max-width:100%}
+.fasten .process-steps {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;
+  align-items:start;gap:1rem 1.3rem;padding-top:1.5rem;border-top:var(--border);
+}
+.fasten .process-step {grid-row:2}
+.fasten .process-steps figure {grid-row:1}
+.fasten .process-steps img {aspect-ratio:4/5;object-fit:cover}
+.fasten #blister .process-steps figure:last-child img {object-position:30% center}
+.fasten .process-step h3 {margin:0;font:700 1.1rem/1.5 var(--song)}
+.fasten .process-step h3 span {font:600 .8rem var(--font-family-base);color:var(--red);margin-right:.65rem}
+.fasten .process-step p {margin:.42rem 0 0;line-height:1.7;font-size:.91rem}
+@media(max-width:44rem) {
+  .fasten .circus-copy h1 {font-size:clamp(1.6rem,8.5vw,2.65rem)}
+  .fasten .circus-index {gap:.7rem}
+  .fasten .process-steps {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:.8rem}
+  .fasten .process-steps figure:nth-of-type(n+3) {grid-row:3;margin-top:1rem}
+  .fasten .process-steps .process-step:nth-of-type(n+3) {grid-row:4}
+  .fasten .circus-actions {grid-template-columns:max-content 1fr;gap:1rem .5rem}
+  .fasten .circus-actions .circus-return {grid-row:3;grid-column:1/-1}
+  .fasten .circus-actions summary {font-size:.8rem;padding-inline:.6rem}
+  .fasten .process-step h3 {font-size:1rem}
+  .fasten .process-step p {font-size:.87rem}
+}
+
+.fasten .piece-angles {grid-column:1/-1;border-top:var(--border);padding:1.4rem 0 .45rem;scroll-margin-top:1rem}
+.fasten .angle-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.fasten .angle-heading h3 {margin:0;font:700 1.22rem/1.5 var(--song);color:var(--red)}
+.fasten .angle-heading span {font-size:.8rem;color:#576961}
+.fasten .angle-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem}
+.fasten .angle-grid a {cursor:zoom-in}
+.fasten .angle-frame {overflow:hidden;border-radius:var(--corner-radius)}
+.fasten .angle-frame img {border-radius:0;transform:scale(1.22)}
+.fasten .angle-grid a:first-child img {transform:none}
+.fasten .angle-grid a:nth-last-child(-n+2) img {transform:scale(1.5)}
+.fasten .angle-grid figcaption {text-align:center;margin-top:.45rem}
+.fasten .angle-grid a:hover figcaption {color:var(--red);text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:44rem) {
+  .fasten .angle-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .55rem}
+}
+
+/* Show the drawing in each preview, keeping the complete sheet in the viewer. */
+.fasten .circus-actions.has-designs {grid-template-columns:auto auto auto 1fr}
+.fasten .other-designs summary {grid-column:3}
+.fasten .has-designs .circus-return {grid-column:4}
+.fasten .study-grid {
+  grid-column:1/-1;grid-row:2;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem;
+  padding-top:1.5rem;border-top:var(--border);
+}
+.fasten .study-grid a {cursor:zoom-in}
+.fasten .study-grid .angle-frame {aspect-ratio:1;position:relative}
+.fasten .study-grid img {
+  position:absolute;left:50%;top:50%;width:var(--sheet-width);max-width:none;
+  transform:translate(calc(-1 * var(--focus-x)),calc(-1 * var(--focus-y)));
+}
+.fasten .study-grid figcaption {text-align:center;margin-top:.45rem}
+.fasten .study-grid a:hover figcaption {color:var(--red);text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:44rem) {
+  .fasten .circus-actions.has-designs {grid-template-columns:max-content 1fr;gap:.65rem .5rem}
+  .fasten .other-designs summary {grid-column:1/-1;grid-row:2}
+  .fasten .has-designs .circus-return {grid-column:1/-1;grid-row:4}
+  .fasten .has-designs .circus-sketches::details-content,
+  .fasten .has-designs :is(.process-steps,.circus-boards,.study-grid) {grid-row:3}
+  .fasten .study-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .55rem}
+}

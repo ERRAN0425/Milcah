@@ -1,0 +1,41 @@
+{{ define "main" }}
+  {{ $lang := .Site.Language.Lang }}
+  {{ $indexLabel := index (dict "zh" "索引" "en" "Index" "ko" "목차") $lang }}
+  {{ $sections := slice
+    (dict "id" "characters" "works" .Site.Data.sketchbook "title" (dict "zh" "角色设计 / 同人草稿" "en" "Character Design / Fan Art" "ko" "캐릭터 디자인 / 팬아트"))
+    (dict "id" "fashion" "works" .Site.Data.fashion_sketches "title" (dict "zh" "服装草稿" "en" "Fashion Sketches" "ko" "의상 스케치"))
+  }}
+  <main class="column sketchbook" id="sketchbook">
+    <h1>{{ .Title }}</h1>
+    <nav class="sketchbook-index" aria-label="{{ $indexLabel }}">
+      {{ range $i, $section := $sections }}
+        <a href="#{{ $section.id }}"><span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ index $section.title $lang }}</a>
+      {{ end }}
+    </nav>
+    {{ range $i, $section := $sections }}
+      <section id="{{ $section.id }}" aria-labelledby="{{ $section.id }}-title">
+        <div class="sketchbook-heading">
+          <h2 id="{{ $section.id }}-title">{{ index $section.title $lang }}</h2>
+          <a href="#sketchbook">{{ $indexLabel }} ↑</a>
+        </div>
+        <div class="sketchbook-gallery">
+          {{ range $j, $work := $section.works }}
+            {{ $original := resources.Get (printf "images/sketchbook/%s" $work.file) }}
+            {{ $full := $original.Process "webp q95" }}
+            {{ $preview := $original.Fit "1280x1280 webp q90" }}
+            <a href="{{ $full.RelPermalink }}" data-work="{{ path.BaseName $work.file }}"
+               data-pswp-width="{{ $full.Width }}" data-pswp-height="{{ $full.Height }}"
+               {{ with $work.ratio }}data-ratio="{{ . }}" data-cropped="true"{{ end }}>
+              <img src="{{ $preview.RelPermalink }}" width="{{ $full.Width }}" height="{{ $full.Height }}"
+                   {{ if $work.left }}class="align-left"{{ end }}
+                   alt="{{ index $work $lang }}" decoding="async" {{ if or $i (ge $j 5) }}loading="lazy"{{ end }}>
+            </a>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    <a href="#sketchbook" class="sketchbook-top">{{ index (dict "zh" "回到顶部" "en" "Back to top" "ko" "맨 위로") $lang }} ↑</a>
+  </main>
+  {{ $script := resources.Get "js/sketchbook.js" | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" type="module"></script>
+{{ end }}

@@ -1,0 +1,29 @@
+{{ define "main" }}
+  {{ $css := resources.Get "css/design-categories.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <main class="column design-detail">
+    <article class="article--project">
+      <a class="design-back" href="{{ .Parent.RelPermalink }}">← &nbsp;{{ .Parent.Title }}</a>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Params.summary }}</p>
+      {{ range .Params.gallery }}
+        <section>
+          <h2>{{ .title }}</h2>
+          <div class="design-photos photos-{{ len .photos }}">
+            {{ $group := .title }}
+            {{ range .photos }}
+              {{ $image := resources.Get (printf "images/design/%s/%s.webp" $.File.ContentBaseName .file) }}
+              {{ $preview := $image.Fit "1300x880 webp q88" }}
+              <figure style="--ratio:{{ div (float $preview.Width) $preview.Height }}">
+                <a class="figure__link" href="{{ $image.RelPermalink }}" data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}" aria-haspopup="dialog">
+                  <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="{{ $group }} · {{ .caption }}" loading="lazy">
+                </a>
+                <figcaption>{{ .caption }}</figcaption>
+              </figure>
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    </article>
+  </main>
+{{ end }}

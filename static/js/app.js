@@ -1,15 +1,82 @@
 import PhotoSwipe from "./photoswipe/photoswipe.esm.min.js";
 import PhotoSwipeLightbox from "./photoswipe/photoswipe-lightbox.esm.min.js";
 
-function loadMasonry() {
-  const stack = document.querySelector(".stack--standalone");
+const masonryInstances = new WeakMap();
 
-  if (stack) {
+function getSortDate(item) {
+  const raw = item.dataset.sortDate;
+  if (!raw) return null;
+
+  const timestamp = Date.parse(raw);
+  return Number.isNaN(timestamp) ? null : timestamp;
+}
+
+function sortItems(group, order) {
+  const list = group.querySelector("[data-sort-list]");
+  if (!list) return;
+
+  const items = Array.from(list.querySelectorAll("[data-sort-item]"));
+  if (items.length < 2) return;
+
+  const useDates = items.some((item) => getSortDate(item) !== null);
+  const direction = order === "desc" ? -1 : 1;
+  const ranked = items.map((item, index) => ({
+    item,
+    index,
+    date: getSortDate(item),
+    weight: Number.parseFloat(item.dataset.sortWeight) || 0
+  }));
+
+  ranked.sort((a, b) => {
+    if (useDates) {
+      // Keep works without a date after dated works, in their original order.
+      if (a.date === null && b.date !== null) return 1;
+      if (a.date !== null && b.date === null) return -1;
+      if (a.date !== null && b.date !== null && a.date !== b.date) {
+        return (a.date - b.date) * direction;
+      }
+    } else if (a.weight !== b.weight) {
+      // No dates are available for this group: fall back to its display weight.
+      return (a.weight - b.weight) * direction;
+    }
+
+    return a.index - b.index;
+  });
+
+  ranked.forEach(({ item }) => list.appendChild(item));
+}
+
+function loadTimeSort({ onSort } = {}) {
+  document.querySelectorAll("[data-sortable]").forEach((group) => {
+    const buttons = Array.from(group.querySelectorAll("[data-sort-order]"));
+    if (!buttons.length) return;
+
+    const active = buttons.find((button) => button.getAttribute("aria-pressed") === "true") ?? buttons[0];
+    sortItems(group, active.dataset.sortOrder);
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((other) => {
+          const isActive = other === button;
+          other.setAttribute("aria-pressed", String(isActive));
+          other.classList.toggle("button--primary", isActive);
+        });
+        sortItems(group, button.dataset.sortOrder);
+        if (onSort) onSort(group.querySelector("[data-sort-list]"));
+      });
+    });
+  });
+}
+
+function loadMasonry() {
+  document.querySelectorAll(".stack--standalone").forEach((stack) => {
     const masonry = new Masonry(stack, {
       itemSelector: ".item--standalone",
       columnWidth: ".grid-sizer",
       gutter: ".gutter-sizer"
     });
+
+    masonryInstances.set(stack, masonry);
 
     // layout after each image loads
     masonry.on("layoutComplete", () => {
@@ -17,7 +84,15 @@ function loadMasonry() {
     });
 
     masonry.layout();
-  }
+  });
+}
+
+function relayoutMasonry(list) {
+  const masonry = masonryInstances.get(list);
+  if (!masonry) return;
+
+  masonry.reloadItems();
+  masonry.layout();
 }
 
 function loadPhotoSwipe() {
@@ -71,6 +146,7 @@ function loadPlaceholderDialog() {
 
 loadLanguageSwitcher();
 loadPlaceholderDialog();
+loadTimeSort({ onSort: relayoutMasonry });
 
 window.onload = () => {
   loadMasonry();

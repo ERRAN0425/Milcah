@@ -81,3 +81,39 @@ body {
     --height-hero-large: 67vh;
   }
 }
+
+
+/* || TIME SORT */
+
+.sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-tiny) 0.75rem;
+  margin-top: var(--spacing-section);
+  color: var(--color-text-secondary);
+}
+
+.sort-bar__label {
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.sort-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-tiny);
+}
+
+.sort-toggle__button {
+  font-size: var(--font-size-caption);
+}
+
+.sortable > .stack,
+.sortable > .character-grid {
+  margin-top: var(--spacing-small);
+}

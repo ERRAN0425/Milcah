@@ -170,6 +170,13 @@ header {
   background-color: var(--color-surface);
 }
 
+@media screen and (min-width: 42rem) and (max-width: 48rem) {
+  .header__nav__tabs:lang(zh) {
+    --spacing-header-tabs: 1rem;
+    font-size: var(--font-size-caption);
+  }
+}
+
 @media screen and (max-width: 42rem) {
   header:has(#header__nav__top__toggle:checked) {
     background-color: var(--color-bg);
@@ -293,6 +300,25 @@ header {
 }
 
 
+/* || CONTACT */
+.home-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  color: #af4037;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  text-decoration-thickness: 1px;
+}
+.home-contact a:is(:hover,:focus-visible) {color: #1e3045}
+.home-contact span {font: 1.15em/1 system-ui}
+@media (min-width: 42.01rem) {
+  .home-contact {margin-top: -.55rem}
+}
+
 /* || FOOTER */
 
 .footer__text, .footer__text > * {
@@ -323,7 +349,7 @@ header {
   margin-bottom: calc(-1 * (1.2 - 1) / 2 * var(--size-social-circle));
 }
 
-.social-circle > button {
+.social-circle > :is(button, a) {
   display: flex;
   width: 100%;
   height: 100%;

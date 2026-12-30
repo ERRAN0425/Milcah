@@ -1,0 +1,65 @@
+{{ define "main" }}
+  {{ $css := resources.Get "css/characters.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ $key := .File.ContentBaseName }}
+  {{ $map := index .Site.Data.character_sketches $key }}
+  {{ $draft := .Resources.GetMatch "draft.*" }}
+  {{ if and $map $draft }}
+    {{ $style := resources.Get "css/character-sketches.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    <script type="module" src="{{ "js/character-sketches.js" | relURL }}"></script>
+  {{ end }}
+  {{ $labels := index (dict
+      "zh" (slice "角色设定" "设计过程" "放大查看")
+      "en" (slice "Character sheet" "Design process" "Enlarge")
+      "ko" (slice "캐릭터 설정화" "디자인 과정" "확대 보기")
+    ) .Language.Lang }}
+  {{ $works := where (where .CurrentSection.RegularPages "Layout" "character") "Params.hidden" "!=" true }}
+  {{ $next := $works.Prev . | default (index $works 0) }}
+  <main class="column">
+    <article class="article--project character-project {{ .File.ContentBaseName }}">
+      <nav class="character-nav">
+        <a href="{{ .CurrentSection.RelPermalink }}">← {{ .CurrentSection.Title }}</a>
+        <a href="{{ $next.RelPermalink }}">{{ $next.LinkTitle }} →</a>
+      </nav>
+      <div class="character-intro">
+        <div>
+          <p class="character-role">{{ .Params.role }}</p>
+          <h1>{{ .Title }}</h1>
+        </div>
+        <p>{{ .Params.summary }}</p>
+      </div>
+      {{ range $i, $file := slice "character" "process" }}
+        {{ $img := $.Resources.Get (printf "%s.webp" $file) }}
+        {{ $full := $img }}
+        {{ $view := $img }}
+        {{ with $.Resources.Get (printf "%s-layout.svg" $file) }}
+          {{ $target := printf "illustrations/%s/%s.svg" $.File.ContentBaseName $file }}
+          {{ $full = . | resources.ExecuteAsTemplate $target $img | fingerprint }}
+          {{ $view = $full }}
+        {{ else }}
+          {{ $view = $img.Resize "1920x webp q93" }}
+        {{ end }}
+        <section class="character-board">
+          {{ if and (eq $i 1) $map $draft }}
+            {{ partial "illustrations/sketch" (dict "page" $ "map" $map "img" $draft "labels" $labels) }}
+          {{ else }}
+            <h2>{{ index $labels $i }}</h2>
+            {{ if eq $i 1 }}<p>{{ $.Params.story }}</p>{{ end }}
+          {{ end }}
+          <figure>
+            <a class="figure__link" href="{{ $full.RelPermalink }}" data-pswp-width="{{ $img.Width }}" data-pswp-height="{{ $img.Height }}">
+              <img src="{{ $view.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+                   alt="{{ if eq $i 0 }}{{ $.Params.characterAlt }}{{ else }}{{ $.Params.processAlt }}{{ end }}" {{ if eq $i 1 }}loading="lazy"{{ end }}>
+              <span>{{ index $labels 2 }} ⤢</span>
+            </a>
+          </figure>
+        </section>
+      {{ end }}
+      <nav class="character-nav">
+        <a href="{{ .CurrentSection.RelPermalink }}">← {{ .CurrentSection.Title }}</a>
+        <a href="{{ $next.RelPermalink }}">{{ $next.LinkTitle }} →</a>
+      </nav>
+    </article>
+  </main>
+{{ end }}

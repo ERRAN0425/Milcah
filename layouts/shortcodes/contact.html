@@ -1,0 +1,5 @@
+{{- with .Page.Site.GetPage "/about" -}}
+<div class="home-contact">
+  <a href="{{ .RelPermalink }}#contact">{{ i18n "contactLink" }} <span aria-hidden="true">↗</span></a>
+</div>
+{{- end -}}

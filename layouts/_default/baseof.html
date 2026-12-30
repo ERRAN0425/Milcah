@@ -1,10 +1,11 @@
+{{ $assetVersion := now.Unix }}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.LanguageCode }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {{ with .Params.summary }}<meta name="description" content="{{ . }}">{{ end }}
-        <link rel="stylesheet" href="{{ "css/index.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/index.css" | relURL }}?v={{ $assetVersion }}">
         <style>html, body { overflow-x: hidden; }</style>
 
         <!-- favicon -->
@@ -26,9 +27,14 @@
         {{ end }}
 
         <!-- scripts -->
+        {{ if and .IsSection (eq .Section "sketches") }}
+        {{ $bookCSS := resources.Get "css/sketchbook.css" | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ $bookCSS.RelPermalink }}">
+        {{ else }}
         <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
         <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-        <script src="{{ "js/app.js" | relURL }}" type="module"></script>
+        {{ end }}
+        <script src="{{ "js/app.js" | relURL }}?v={{ $assetVersion }}" type="module"></script>
     </head>
 
     <body>

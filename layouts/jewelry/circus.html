@@ -1,0 +1,249 @@
+{{ define "main" }}
+{{ $css := resources.Get "css/pocket-circus.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ $js := resources.Get "js/pocket-circus.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}"></script>
+{{ $folder := .Params.collection | default "circus" }}
+{{ with .Params.collection }}
+  {{ $theme := resources.Get (printf "css/%s.css" .) | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $theme.RelPermalink }}">
+{{ end }}
+<main class="column">
+  {{ if where .Params.pieces "angles" "!=" nil }}
+    <script type="module" src="{{ "js/jewelry-angles.js" | relURL }}"></script>
+  {{ end }}
+  <article class="article--project circus{{ with .Params.collection }} {{ . }}{{ end }}" id="series">
+    <div class="circus-intro">
+      <div class="circus-viewer" role="group" aria-label="系列展示图">
+        {{ $first := index .Params.pieces 0 }}
+        {{ template "circus-photo" (dict "file" ($first.cover | default $first.id) "alt" .Params.coverAlt "cover" true) }}
+        <button type="button" class="circus-arrow" data-step="-1" aria-label="上一张展示图" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg>
+        </button>
+        <button type="button" class="circus-arrow" data-step="1" aria-label="下一张展示图" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg>
+        </button>
+        <span class="circus-status" role="status"></span>
+      </div>
+      <div class="circus-copy">
+        <div class="circus-label"><i aria-hidden="true"></i>  {{ .Date.Format "2006.01" }}　/　{{ .Params.credit }}</div>
+        <h1>{{ .Title }}</h1>
+        <p>{{ .Params.summary }}</p>
+        <nav class="circus-index" aria-label="系列作品">
+          {{ $slides := .Params.pieces }}
+          {{ with .Params.extraSlides }}{{ $slides = $slides | append . }}{{ end }}
+          {{ range $slides }}
+            {{ $src := resources.Get (printf "images/jewelry/%s/%s.webp" $folder (.cover | default .id)) }}
+            {{ $crop := $.Params.thumbnailCrop | default "240x216" }}
+            {{ $preview := $src.Fill (printf "%s Center webp q85" $crop) }}
+            <a href="{{ if .id }}#{{ .id }}{{ else }}{{ $src.RelPermalink }}{{ end }}" aria-label="{{ .name }}"
+               {{ if not .id }}data-slide-only{{ end }}
+               data-photo="{{ $src.RelPermalink }}" data-width="{{ $src.Width }}" data-height="{{ $src.Height }}"><img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="">{{ .short }}</a>
+          {{ end }}
+        </nav>
+      </div>
+    </div>
+    {{ with .Params.inspiration }}
+      <div class="circus-inspiration" id="inspiration" role="region" aria-labelledby="inspiration-title">
+        <div class="circus-reel-head">
+          <h2 id="inspiration-title">灵感来源</h2>
+          <span>{{ .source }}</span>
+          <button class="circus-play" type="button" aria-controls="inspiration-strip" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>
+              <path class="play" d="M3 1.5L14 8 3 14.5Z"/>
+            </svg>
+            <span>暂停</span>
+          </button>
+        </div>
+        <div class="circus-reel" id="inspiration-strip" role="group" aria-label="灵感照片，点击放大，左右拖动或使用方向键浏览">
+          <div class="circus-track">
+            <div class="circus-roll">
+              {{ range $i, $photo := .photos }}
+                {{ $image := resources.Get (printf "images/jewelry/%s/inspiration/%s.webp" $folder (index . 0)) }}
+                <a href="{{ $image.RelPermalink }}" data-index="{{ $i }}" draggable="false" aria-haspopup="dialog">
+                  <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
+                       alt="{{ index . 1 }}" draggable="false" decoding="async">
+                </a>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </div>
+    {{ end }}
+    {{ with .Params.paintings }}
+      <div class="circus-inspiration" id="inspiration">
+        <h2>灵感来源</h2>
+        <div class="painting-pair">
+          {{ range . }}
+            {{ template "circus-photo" (dict "file" (index . 0) "caption" (index . 1) "alt" (index . 2)) }}
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+    {{ range $i, $piece := .Params.pieces }}
+      <section class="circus-piece" id="{{ .id }}">
+        <div>
+          <div class="circus-label">{{ printf "%02d　/　%02d" (add 1 $i) (len $.Params.pieces) }}</div>
+          <h2>{{ .name }}</h2>
+          <p class="circus-lead">{{ .lead }}</p>
+          <p>{{ .story }}</p>
+          <p>{{ .craft }}</p>
+        </div>
+        <div class="circus-pair">
+          {{ range .photos }}
+            {{ template "circus-photo" (dict "file" (index . 0) "alt" (index . 1) "caption" (index . 2)) }}
+          {{ end }}
+          <dl class="circus-specs">
+            <dt>作品名称</dt>
+            <dd>{{ .name }}</dd>
+            {{ with .dimensions }}<dt>作品尺寸</dt><dd>{{ . }}</dd>{{ end }}
+            {{ with .innerDiameter }}<dt>戒圈内径</dt><dd>{{ . }}</dd>{{ end }}
+            {{ if .estimatedSize }}
+            <dt>长 × 宽 × 高</dt>
+            <dd><span>约 {{ .estimatedSize }} mm</span> <small>（{{ .sizeNote }}）</small></dd>
+            {{ end }}
+            <dt>主要材料</dt>
+            <dd>{{ .materials }}</dd>
+            {{ range .roles }}<dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd>{{ end }}
+            {{ with .technique }}<dt>制作工艺</dt><dd>{{ . }}</dd>{{ end }}
+          </dl>
+        </div>
+        {{ with .angles }}
+          <div class="piece-angles" id="{{ $piece.id }}-angles" role="region" aria-label="{{ $piece.name }}多角度展示">
+            <div class="angle-heading">
+              <h3>多角度展示</h3>
+              <span>点击放大　↗</span>
+            </div>
+            <div class="angle-grid">
+              {{ range . }}
+                {{ $image := resources.Get (printf "images/jewelry/%s/%s.webp" $folder (index . 0)) }}
+                {{ $thumb := $image.Fill "480x480 Center webp q88" }}
+                <a href="{{ $image.RelPermalink }}" data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}" aria-haspopup="dialog">
+                  <figure>
+                    <div class="angle-frame">
+                      <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ index . 2 }}" loading="lazy">
+                    </div>
+                    <figcaption>{{ index . 1 }}</figcaption>
+                  </figure>
+                </a>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+        <div class="circus-actions{{ if .process }} with-process{{ end }}{{ if .otherDesigns }} has-designs{{ end }}">
+          {{ with .sketches }}
+            <details class="circus-sketches"{{ if $piece.process }} name="notes-{{ $piece.id }}"{{ end }}>
+              <summary>灵感来源/初始设计图
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <div class="circus-boards">
+                {{ range . }}
+                  {{ template "circus-photo" (dict "file" (printf "sketches/%s" (index . 0)) "alt" (index . 1) "caption" (index . 2)) }}
+                {{ end }}
+              </div>
+            </details>
+          {{ end }}
+          {{ with .process }}
+            <details open class="circus-sketches making" name="notes-{{ $piece.id }}">
+              <summary>制作过程
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <div class="process-steps">
+                {{ range $n, $step := . }}
+                  <div class="process-step">
+                    <h3><span>{{ printf "%02d" (add 1 $n) }}</span>{{ .title }}</h3>
+                    <p>{{ .text }}</p>
+                  </div>
+                  {{ with .file }}
+                    {{ template "circus-photo" (dict "file" (printf "process/%s" .) "alt" $step.alt) }}
+                  {{ end }}
+                {{ end }}
+              </div>
+            </details>
+          {{ end }}
+          {{ with .otherDesigns }}
+            <details class="circus-sketches other-designs" id="{{ $piece.id }}-designs" name="notes-{{ $piece.id }}">
+              <summary>查看同时期其他设计稿
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <div class="study-grid">
+                {{ range . }}
+                  {{ $image := resources.Get (printf "images/jewelry/%s/sketches/%s.webp" $folder (index . 0)) }}
+                  {{ $thumb := $image.Resize "1120x webp q86" }}
+                  <a href="{{ $image.RelPermalink }}" data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}" aria-haspopup="dialog">
+                    <figure>
+                      <div class="angle-frame" style="--sheet-width:{{ index . 2 }}%;--focus-x:{{ index . 3 }}%;--focus-y:{{ index . 4 }}%">
+                        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ index . 1 }}的铅笔手绘稿与韩文设计笔记">
+                      </div>
+                      <figcaption>{{ index . 1 }}</figcaption>
+                    </figure>
+                  </a>
+                {{ end }}
+              </div>
+            </details>
+          {{ end }}
+          <a class="circus-return" href="#series">返回总览
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </a>
+        </div>
+      </section>
+    {{ end }}
+    {{ with .Params.explorations }}
+      <section class="circus-lab explorations">
+        <div>
+          <h2>早期构想</h2>
+          {{ $.Content }}
+        </div>
+        {{ range . }}
+          {{ template "circus-photo" (dict "file" (printf "sketches/%s" (index . 0)) "alt" (index . 1) "caption" (index . 2)) }}
+        {{ end }}
+      </section>
+    {{ end }}
+    {{ if .Params.tests }}
+    <section class="circus-lab">
+      <div class="circus-label">材料手记</div>
+      <h2>36 组黏土实验</h2>
+      {{ .Content }}
+      {{ $samples := .Params.tests }}
+      <div class="circus-tests">
+        {{ range first 6 $samples }}{{ template "circus-sample" . }}{{ end }}
+      </div>
+      <details>
+        <summary><span>展开其余 30 组实验</span><span>收起实验图</span></summary>
+        <div class="circus-tests">
+          {{ range after 6 $samples }}{{ template "circus-sample" . }}{{ end }}
+        </div>
+      </details>
+    </section>
+    {{ end }}
+    {{ with .Params.study }}
+      <section class="circus-lab jewelry-study">
+        <div>
+          <div class="circus-label">早期构想 · 手链草图</div>
+          <h2>{{ .title }}</h2>
+          {{ $.Content }}
+        </div>
+        {{ template "circus-photo" (dict "file" .file "alt" .alt) }}
+      </section>
+    {{ end }}
+    <nav class="circus-bottom" aria-label="浏览作品"><a href="{{ .CurrentSection.RelPermalink }}">← 返回珠宝设计</a><a href="#series">回到系列开头 ↑</a></nav>
+  </article>
+</main>
+{{ end }}
+
+{{ define "circus-sample" }}
+  {{ template "circus-photo" (dict "file" (printf "test-%v" .) "alt" (printf "超轻黏土造型实验，样本 %v" .)) }}
+{{ end }}
+
+{{ define "circus-photo" }}
+  {{ $image := resources.Get (printf "images/jewelry/%s/%s.webp" (page.Params.collection | default "circus") .file) }}
+  {{ $display := $image }}
+  {{ if gt $image.Width 800 }}{{ if not .cover }}{{ $display = $image.Resize "800x webp q86" }}{{ end }}{{ end }}
+  <figure>
+    <a class="figure__link" href="{{ $image.RelPermalink }}" data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}">
+      <img src="{{ $display.RelPermalink }}" alt="{{ .alt }}" width="{{ $display.Width }}" height="{{ $display.Height }}" {{ if .cover }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+    </a>
+    {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+{{ end }}

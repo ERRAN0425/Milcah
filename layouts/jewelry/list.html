@@ -1,0 +1,55 @@
+{{ define "main" }}
+    {{ partial "hero" . }}
+    <main class="column">
+        <section>
+            {{ if not .Params.hero }}<h1>{{ .Title }}</h1>{{ end }}
+            {{ .Content }}
+            {{ $items := partial "fn/GetItemsRecursive" . }}
+            {{ $projects := index $items 0 }}
+            {{ $images := index $items 1 }}
+            {{ if not (or $projects $images) }}
+                {{ with .Params.emptyMessage }}<p class="caption" style="text-align: center">{{ . }}</p>{{ end }}
+            {{ end }}
+            {{ with $projects }}
+                {{ $css := resources.Get "css/pocket-circus.css" | minify | fingerprint }}
+                <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+                {{ $visible := where . "Params.hidden" "!=" true }}
+                {{ $dated := false }}
+                {{ range $visible }}
+                    {{ if not .Date.IsZero }}{{ $dated = true }}{{ end }}
+                {{ end }}
+                <div class="sortable" data-sortable>
+                    {{ if gt (len $visible) 1 }}
+                        {{ partial "list/sort_bar" (dict "default" (cond $dated "desc" "asc")) }}
+                    {{ end }}
+                    <div class="stack stack--project" data-sort-list>
+                    {{ range $visible }}
+                        {{ if eq .Layout "circus" }}
+                            {{ $folder := .Params.collection | default "circus" }}
+                            <a class="circus-preview {{ $folder }}-entry" href="{{ .RelPermalink }}" data-sort-item data-sort-date="{{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ end }}" data-sort-weight="{{ .Weight }}">
+                                <div class="circus-strip">
+                                    {{ range (.Params.preview | default .Params.pieces) }}
+                                        {{ $src := resources.Get (printf "images/jewelry/%s/%s.webp" $folder (.cover | default .id)) }}
+                                        {{ $pic := $src }}
+                                        {{ if gt $src.Width 600 }}{{ $pic = $src.Resize "600x webp q86" }}{{ end }}
+                                        <img src="{{ $pic.RelPermalink }}" width="{{ $pic.Width }}" height="{{ $pic.Height }}" alt="{{ .name }}">
+                                    {{ end }}
+                                </div>
+                                <div class="circus-description">
+                                    <h2>{{ .LinkTitle }}</h2>
+                                    <span>{{ .Date.Format "2006.01" }}　/　{{ len .Params.pieces }} {{ .Params.itemLabel | default "款首饰" }}</span>
+                                    <span>查看系列　→</span>
+                                </div>
+                            </a>
+                        {{ else }}
+                            {{ partial "it/item_project" . }}
+                        {{ end }}
+                    {{ end }}
+                    </div>
+                </div>
+            {{ end }}
+            {{ if and $projects $images }}<hr>{{ end }}
+            {{ with $images }}{{ partial "list/sortable_stack_standalone" . }}{{ end }}
+        </section>
+    </main>
+{{ end }}

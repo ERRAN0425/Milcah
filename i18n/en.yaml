@@ -24,3 +24,19 @@ comingSoonMessage:
   other: As Mijia herself has declined to cooperate, this feature is awaiting further development. Please stay tuned.
 close:
   other: Close
+sortByTime:
+  other: Sort by date
+sortAscending:
+  other: Oldest first
+sortDescending:
+  other: Newest first
+sortAscendingHint:
+  other: Earliest to latest
+sortDescendingHint:
+  other: Latest to earliest
+contactLink:
+  other: Get in touch
+contactHeading:
+  other: Maybe we had the same idea.
+contactInvite:
+  other: Have an idea you’re excited about? I’d love to hear it.

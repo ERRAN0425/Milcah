@@ -1,4 +1,4 @@
-<div class="stack stack--project">
+<div class="stack stack--project" data-sort-list>
     {{ range where . "Params.hidden" "!=" true }}
         {{ partial "it/item_project" . }}
     {{ end }}

@@ -4,7 +4,7 @@
     {{ $style = add "grid-column: span " (string .)}}
 {{ end }}
 
-<article class="item item--project" style="{{ $style }}">
+<article class="item item--project" style="{{ $style }}" data-sort-item data-sort-date="{{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ end }}" data-sort-weight="{{ .Weight }}">
     {{ $thumb := "" }}
 
     {{ with .Params.thumb }}

@@ -9,10 +9,10 @@ aliases: [/home]
 
 {{% split widths="2" section=true %}}
 
-## Character Designer & Fashion and Jewelry Designer
+## Jewelry Designer
 
-Mijia Chen is a designer from Nanjing, China, and a graduate of Hanyang University in South Korea. She loves creating distinctive, vibrant characters and is especially skilled at developing personalities and making character concepts coherent and well grounded.
+I’m Mijia Chen, a jewelry designer who also creates characters. I love finding unexpected connections between things and sharing the little delights I notice in everyday life.
 
-Email: 1504714052@qq.com
+{{< contact >}}
 
 {{% /split %}}

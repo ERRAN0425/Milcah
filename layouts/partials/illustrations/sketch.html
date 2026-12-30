@@ -1,0 +1,51 @@
+{{ $text := index (dict
+    "zh" (slice "查看初版手稿" "收起初版手稿" "初版手稿")
+    "ko" (slice "초기 스케치 보기" "초기 스케치 접기" "초기 스케치")
+    "en" (slice "View first sketch" "Hide first sketch" "First sketch")
+  ) .page.Language.Lang }}
+{{ $wide := gt .img.Width (mul .img.Height 2) }}
+{{ partial "illustrations/sketch-icons" . }}
+<div class="draft-section">
+  <h2>{{ index .labels 1 }}</h2>
+  <p>{{ .page.Params.story }}</p>
+  <details class="draft">
+    <summary>
+      <svg aria-hidden="true"><use href="#draft-pen"/></svg>
+      <span class="draft-show">{{ index $text 0 }}</span>
+      <span class="draft-hide">{{ index $text 1 }}</span>
+      <svg aria-hidden="true"><use href="#draft-down"/></svg>
+    </summary>
+    <div class="draft-panel{{ if $wide }} draft-wide{{ end }}">
+      <a class="draft-paper" href="{{ .img.RelPermalink }}" data-pswp-width="{{ .img.Width }}" data-pswp-height="{{ .img.Height }}">
+        <div class="draft-heading">
+          <h3><svg aria-hidden="true"><use href="#draft-pen"/></svg>{{ index $text 2 }}</h3>
+          <span>{{ index .labels 2 }} <svg aria-hidden="true"><use href="#draft-expand"/></svg></span>
+        </div>
+        <img src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}" loading="lazy" alt="{{ .page.Title }} · {{ index $text 2 }}">
+      </a>
+      <div class="draft-map" lang="ko">
+        <div class="draft-heading">
+          <h3><svg aria-hidden="true"><use href="#draft-map"/></svg>아이디어 맵</h3>
+        </div>
+        <div class="draft-diagram">
+          <div class="draft-root">
+            <svg aria-hidden="true"><use href="#draft-{{ .page.File.ContentBaseName }}"/></svg>
+            <strong>{{ .map.name }}</strong>
+          </div>
+          <svg class="draft-lines" aria-hidden="true" viewBox="0 0 100 300" preserveAspectRatio="none">
+            {{ if $wide }}
+              <path d="M50 0V300M50 0C50 170 16.6667 20 16.6667 300M50 0C50 170 83.3333 20 83.3333 300"/>
+            {{ else }}
+              <path d="M-3 150H100M-3 150C65 150 22 50 100 50M-3 150C65 150 22 250 100 250"/>
+            {{ end }}
+          </svg>
+          <dl class="draft-notes">
+            {{ range .map.branches }}
+              <div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>
+            {{ end }}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>

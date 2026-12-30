@@ -1,17 +1,5 @@
 <footer>
     <div class="footer__content column">
-        {{ with resources.Get "images/decoration-cat.png" }}
-            {{ $resized := partial "fn/ResizeSmart" (dict "image" . "length" 500) }}
-
-            <img class="footer__decoration" src="{{ $resized.RelPermalink }}" />
-        {{ end }}
-
-        <div class="footer__socials">
-            {{ range site.Data.social }}
-                {{ partial "social" (dict "icon" .icon "link" .link "label" (i18n .icon)) }}
-            {{ end }}
-        </div>
-
         <p class="footer__text">© {{ .Site.Title }}</p>
     </div>
 

@@ -1,7 +1,7 @@
 ---
-title: 速写本
-thumb: images/20221109-windmills.png
-weight: 3
+title: 草稿本
+thumb: images/sketchbook/8686.jpg
+weight: 5
 width: 2
 hidden: false
 ---

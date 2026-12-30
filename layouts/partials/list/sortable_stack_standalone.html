@@ -1,0 +1,13 @@
+{{ $items := where . "Params.hidden" "!=" true }}
+{{ if gt (len $items) 1 }}
+    {{ $dated := false }}
+    {{ range $items }}
+        {{ if not .Date.IsZero }}{{ $dated = true }}{{ end }}
+    {{ end }}
+    <div class="sortable" data-sortable>
+        {{ partial "list/sort_bar" (dict "default" (cond $dated "desc" "asc")) }}
+        {{ partial "list/stack_standalone" . }}
+    </div>
+{{ else }}
+    {{ partial "list/stack_standalone" . }}
+{{ end }}

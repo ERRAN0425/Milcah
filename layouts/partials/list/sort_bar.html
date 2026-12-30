@@ -1,0 +1,19 @@
+{{ $default := .default | default "asc" }}
+
+<div class="sort-bar" data-sort-bar>
+    <span class="sort-bar__label">{{ i18n "sortByTime" }}</span>
+    <div class="sort-toggle" role="group" aria-label="{{ i18n "sortByTime" }}">
+        <button
+            type="button"
+            class="button sort-toggle__button{{ if eq $default "asc" }} button--primary{{ end }}"
+            data-sort-order="asc"
+            aria-pressed="{{ if eq $default "asc" }}true{{ else }}false{{ end }}"
+            title="{{ i18n "sortAscendingHint" }}">{{ i18n "sortAscending" }}</button>
+        <button
+            type="button"
+            class="button sort-toggle__button{{ if eq $default "desc" }} button--primary{{ end }}"
+            data-sort-order="desc"
+            aria-pressed="{{ if eq $default "desc" }}true{{ else }}false{{ end }}"
+            title="{{ i18n "sortDescendingHint" }}">{{ i18n "sortDescending" }}</button>
+    </div>
+</div>

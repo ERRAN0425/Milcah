@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{ $css := resources.Get "css/about.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<main class="column about">
+  <section class="bio bio-intro" aria-labelledby="about">
+    {{ $portrait := resources.Get "images/about/portrait.webp" }}
+    <img class="bio-portrait" src="{{ $portrait.RelPermalink }}" alt="{{ .Params.portrait.alt }}" fetchpriority="high">
+    <div>
+      <div class="bio-label" lang="en">About me</div>
+      <h1 id="about" lang="en">Hello, I’m <em>Milcah<svg viewBox="0 0 190 16" aria-hidden="true"><path d="M3 12Q82 -2 187 6Q124 6 58 14"/></svg></em>.</h1>
+      <p class="bio-lead">{{ .Params.portrait.lead }}</p>
+      {{ range .Params.portrait.paragraphs }}<p>{{ . }}</p>{{ end }}
+      {{ with .Params.pendant }}
+      <aside class="bio-note" aria-labelledby="pendant">
+        {{ $image := resources.Get "images/about/pendant.jpg" }}
+        <img src="{{ $image.RelPermalink }}" alt="{{ .alt }}">
+        <div>
+          <h3 id="pendant">{{ .heading }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+      </aside>
+      {{ end }}
+    </div>
+  </section>
+
+  {{ with .Params.skills }}
+  <section class="bio bio-skills" id="skills" aria-labelledby="skills-title">
+    <div>
+      <div class="bio-label" lang="en">Skills &amp; techniques</div>
+      <h2 id="skills-title">{{ .heading }}
+        <svg viewBox="0 0 58 48" aria-hidden="true"><path d="M5 43L46 4C54 -2 59 6 51 12ZM47 10L50 7M48 9C22 -3 20 23 42 24S53 46 36 40"/></svg>
+      </h2>
+      <dl>
+        {{ range .groups }}
+        <div>
+          <dt>{{ .title }}</dt>
+          <dd>{{ .text }}{{ with .extra }}<br>{{ . }}{{ end }}</dd>
+        </div>
+        {{ end }}
+      </dl>
+    </div>
+    <figure>
+      {{ $bag := resources.Get "images/about/pink-bag.jpg" }}
+      <img src="{{ $bag.RelPermalink }}" alt="{{ .alt }}" loading="lazy">
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+  </section>
+  {{ end }}
+
+  {{ with .Params.beyond }}
+  <section class="bio" id="beyond" aria-labelledby="beyond-title">
+    <div class="bio-label" lang="en">Beyond design</div>
+    <h2 id="beyond-title">{{ .heading }}
+      <svg viewBox="0 0 62 46" aria-hidden="true"><path d="M12 22 10 5q0-3 3-1l12 9q6-2 12 0L49 3q3-2 2 2l-1 16C61 46 3 46 12 22ZM24 23v2m14-2v2m-9 3 2 2 2-2m-2 2q-2 5-5 1m5-1q2 5 5 1M1 25l15 3M3 35l14-3m29-4 14-4M46 32l13 3"/></svg>
+    </h2>
+    <figure class="bio-gallery">
+      <div class="bio-pair">
+        {{ $flowers := resources.Get "images/about/flowers.jpg" }}
+        {{ $player := resources.Get "images/about/record-player.jpg" }}
+        <img src="{{ $flowers.RelPermalink }}" alt="{{ .flowers }}" loading="lazy">
+        <img src="{{ $player.RelPermalink }}" alt="{{ .player }}" loading="lazy">
+      </div>
+      <figcaption>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        {{ range .notes }}
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        {{ end }}
+      </figcaption>
+    </figure>
+  </section>
+  {{ end }}
+  {{ partial "contact" . }}
+</main>
+{{ end }}

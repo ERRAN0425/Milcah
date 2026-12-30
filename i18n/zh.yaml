@@ -24,3 +24,19 @@ comingSoonMessage:
   other: 因密迦本人拒不配合，此处暂待后续开发，敬请期待
 close:
   other: 关闭
+sortByTime:
+  other: 时间顺序
+sortAscending:
+  other: 正序
+sortDescending:
+  other: 倒序
+sortAscendingHint:
+  other: 由早到晚
+sortDescendingHint:
+  other: 由晚到早
+contactLink:
+  other: 联系我
+contactHeading:
+  other: 或许，我们想到一块儿去了。
+contactInvite:
+  other: 如果你有什么有趣的想法，欢迎与我分享。

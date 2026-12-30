@@ -1,0 +1,40 @@
+{{ define "main" }}
+  {{ $css := resources.Get "css/design-categories.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ $root := .FirstSection }}
+  {{ $active := . }}
+  {{ if eq . $root }}{{ $active = index $root.Sections.ByWeight 0 }}{{ end }}
+
+  <main class="column design-categories">
+    <h1>{{ $root.Title }}</h1>
+    <nav aria-label="{{ $root.Title }}">
+      {{ range $i, $category := $root.Sections.ByWeight }}
+        <a href="{{ .RelPermalink }}"{{ if eq . $active }} aria-current="page"{{ end }}>
+          <span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ .Title }}
+        </a>
+      {{ end }}
+    </nav>
+    <section aria-label="{{ $active.Title }}">
+      {{ $active.Content }}
+      {{ range $active.RegularPages.ByWeight }}
+        {{ $project := . }}
+        <a class="design-entry" href="{{ .RelPermalink }}">
+          <div class="design-covers">
+            {{ range .Params.covers }}
+              {{ $image := resources.Get (printf "images/design/%s/%s.webp" $project.File.ContentBaseName .) }}
+              {{ $preview := $image.Fit "840x500 webp q88" }}
+              <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy" alt="">
+            {{ end }}
+          </div>
+          <div class="design-copy">
+            <h2>{{ .Title }}</h2>
+            <p>{{ .Params.summary }}</p>
+            <span>{{ index (dict "zh" "查看项目" "en" "View project" "ko" "프로젝트 보기") .Lang }} &nbsp; →</span>
+          </div>
+        </a>
+      {{ else }}
+        <p class="caption">{{ $root.Params.emptyMessage }}</p>
+      {{ end }}
+    </section>
+  </main>
+{{ end }}
