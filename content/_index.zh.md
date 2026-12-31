@@ -1,7 +1,7 @@
 ---
 title: 陈密迦
 linktitle: 返回首页
-hero: images/20260303-sigtuna.png
+hero: images/design/eves-tear/mood.webp
 herolarge: true
 ---
 

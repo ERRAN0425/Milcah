@@ -1,7 +1,7 @@
 ---
 title: 진밀가
 linktitle: 홈으로 돌아가기
-hero: images/20260303-sigtuna.png
+hero: images/design/eves-tear/mood.webp
 herolarge: true
 ---
 

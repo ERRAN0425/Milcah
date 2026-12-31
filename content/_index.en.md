@@ -2,7 +2,7 @@
 title: MIJIA CHEN
 linktitle: Return Home
 thumb:
-hero: images/20260303-sigtuna.png
+hero: images/design/eves-tear/mood.webp
 herolarge: true
 aliases: [/home]
 ---
