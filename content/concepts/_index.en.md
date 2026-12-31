@@ -1,7 +1,7 @@
 ---
 title: Other Design
 weight: 2
-width: 4
+width: 2
 thumb: images/design/future-city/lineup.webp
 aliases: [concept, conceptart, concept-art]
 embed: false

@@ -1,6 +1,7 @@
 ---
 title: 关于我
-hidden: true
+width: 2
+thumb: images/about/portrait.webp
 layout: about
 project: true
 summary: 我是陈密迦，一名珠宝设计师，也做角色设计。我在中国学习平面设计，后来到韩国学习珠宝设计。

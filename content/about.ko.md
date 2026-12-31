@@ -1,6 +1,7 @@
 ---
 title: 소개
-hidden: true
+width: 2
+thumb: images/about/portrait.webp
 layout: about
 project: true
 summary: 주얼리 디자이너 진밀가입니다. 캐릭터도 디자인해요. 중국에서 그래픽 디자인을 공부한 뒤 한국에 와서 주얼리 디자인을 배웠어요.

@@ -1,6 +1,7 @@
 ---
 title: About me
-hidden: true
+width: 2
+thumb: images/about/portrait.webp
 layout: about
 aliases: [aboutme, about-me, me]
 project: true

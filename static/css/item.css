@@ -165,3 +165,59 @@
     width: 100%;
   }
 }
+
+/* Homepage section covers */
+.character-cover {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-left: clamp(0px, 28% - 8rem, 16%);
+  overflow: hidden;
+  background: linear-gradient(110deg, #eee2c9, #d4cbc4 48%, #c2b9b3);
+}
+.character-cover img {
+  width: min(38%, 14rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  /* Knock out the flat yellow backdrop on the character board. */
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='gold' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-color='%23d7c06f'/%3E%3CfeBlend in2='SourceGraphic' mode='difference'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 5 5 0 -0.4'/%3E%3CfeComposite in='SourceGraphic' operator='in'/%3E%3C/filter%3E%3C/svg%3E#gold");
+}
+.character-cover + .item__overlay {
+  background: linear-gradient(95deg, transparent 23%, rgb(44 37 44 / 49%) 52%, rgb(59 52 62 / 12%));
+}
+.character-cover + .item__overlay .item__title {
+  text-shadow: 0 1px 6px rgb(0 0 0 / 32%);
+}
+@media (max-width: 52rem) {
+  .character-cover + .item__overlay .item__title {margin-left: 34%}
+}
+.item--project__img[src*="/jewelry/circus/popcorn"] {
+  object-position: center 65%;
+}
+.about-cover .item__img {
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #e9e6e9;
+}
+.about-cover img {
+  width: 76%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  mask-image: linear-gradient(90deg, transparent, black 24%);
+}
+.about-cover .item__overlay {
+  justify-content: flex-start;
+  background: linear-gradient(90deg, rgb(21 16 33 / 65%), transparent 63%);
+}
+.about-cover .item__title {
+  max-width: 40%;
+  margin-left: 7%;
+  text-align: left;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 30%);
+}
+@media (max-width: 42rem) {
+  .character-cover + .item__overlay .item__title, .about-cover .item__title {font-size: 1.2rem}
+}

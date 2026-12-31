@@ -5,23 +5,30 @@
 {{ end }}
 
 <article class="item item--project" style="{{ $style }}" data-sort-item data-sort-date="{{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ end }}" data-sort-weight="{{ .Weight }}">
-    {{ $thumb := "" }}
-
-    {{ with .Params.thumb }}
-        {{ $thumb = . }}
-    {{ else with .Params.hero }}
-        {{ $thumb = . }}
-    {{ else with index .RegularPagesRecursive 0 }}
-        {{ $thumb = .Params.hero }}
+    {{ $thumb := or .Params.thumb .Params.hero }}
+    {{ if not (or $thumb .Params.characterCover) }}
+        {{ with index .RegularPagesRecursive 0 }}{{ $thumb = .Params.hero }}{{ end }}
     {{ end }}
 
-    <a class="item__link item--project__link" href="{{ .RelPermalink }}">
-        {{ with $thumb }}
+    <a class="item__link item--project__link{{ if eq .Layout "about" }} about-cover{{ end }}" href="{{ .RelPermalink }}">
+        {{ with .Params.characterCover }}
+            <div class="item__img item--project__img character-cover" aria-hidden="true">
+                {{ $work := $.GetPage . }}
+                {{ $board := $work.Resources.Get "character.webp" }}
+                {{ $pose := $board.Crop "954x1120 Left webp q92" }}
+                {{ $photo := $pose.Crop "954x680 Top webp q92" }}
+                <img src="{{ $photo.RelPermalink }}" alt="" loading="lazy">
+            </div>
+        {{ else with $thumb }}
             {{ $image := resources.Get . }}
 
             {{ with $image }}
                 {{ $resized := partial "fn/ResizeSmart" (dict "image" . "length" 1500) }}
-                <img class="item__img item--project__img" loading="lazy" src="{{ $resized.RelPermalink }}" alt="{{ $.Title }}">
+                {{ if eq $.Layout "about" }}
+                    <div class="item__img item--project__img"><img loading="lazy" src="{{ $resized.RelPermalink }}" alt=""></div>
+                {{ else }}
+                    <img class="item__img item--project__img" loading="lazy" src="{{ $resized.RelPermalink }}" alt="{{ $.Title }}">
+                {{ end }}
             {{ else }}
                 {{ errorf (add "Item: unable to find " .) }}
             {{ end }}
